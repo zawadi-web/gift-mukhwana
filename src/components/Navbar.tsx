@@ -1,40 +1,31 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { GMLogo } from "./GMLogo";
-import { PERSONAL_INFO } from "@/data/portfolioData";
 import { Menu, X } from "lucide-react";
+import { useSmoothScroll } from "./SmoothScrollProvider";
 
-interface NavbarProps {
-  onStartProject?: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
+export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { scrollTo } = useSmoothScroll();
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollTo = (id: string) => {
+  const goTo = (id: string, offset = -80) => {
     setMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
+    if (pathname === "/") {
+      scrollTo(id, offset);
+    } else {
+      router.push(`/#${id}`);
     }
   };
 
@@ -42,118 +33,119 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#0A1929]/95 backdrop-blur-md py-4 shadow-lg border-b border-white/10"
-          : "bg-transparent py-6"
+          ? "bg-[#FAF8F4]/95 backdrop-blur-md py-3.5 border-b border-[#141416]/10 text-[#141416]"
+          : "bg-[#FAF8F4]/80 backdrop-blur-md py-4 border-b border-[#141416]/5 text-[#141416]"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between">
-          {/* Logo */}
-          <a
-            href="#hero"
+          <Link
+            href="/"
             onClick={(e) => {
-              e.preventDefault();
-              scrollTo("hero");
+              if (pathname === "/") {
+                e.preventDefault();
+                goTo("hero", 0);
+              }
             }}
             className="flex items-center gap-3 cursor-pointer"
           >
-            <GMLogo variant="full" size="md" />
-          </a>
+            <div className="px-2.5 py-1 rounded-lg bg-[#141416] text-white">
+              <GMLogo variant="mark" size="sm" />
+            </div>
+            <span className="font-semibold tracking-tight text-sm sm:text-base text-[#141416]">
+              Gift Mukhwana
+            </span>
+          </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-white/90">
+          <div className="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-widest text-[#141416]/75">
             <button
-              onClick={() => scrollTo("about")}
-              className="hover:text-[#F28621] transition-colors cursor-pointer"
+              type="button"
+              onClick={() => goTo("statement")}
+              className="hover:text-[#D96B18] transition-colors cursor-pointer"
             >
-              About
+              Practice
             </button>
             <button
-              onClick={() => scrollTo("solutions")}
-              className="hover:text-[#F28621] transition-colors cursor-pointer"
+              type="button"
+              onClick={() => goTo("work")}
+              className="hover:text-[#D96B18] transition-colors cursor-pointer"
             >
-              Solutions
+              Work
             </button>
-            <button
-              onClick={() => scrollTo("philosophy")}
-              className="hover:text-[#F28621] transition-colors cursor-pointer"
+            <Link
+              href="/services"
+              className={`hover:text-[#D96B18] transition-colors ${
+                pathname === "/services" ? "text-[#D96B18] font-bold" : ""
+              }`}
             >
-              Philosophy
-            </button>
+              Services &amp; Rates
+            </Link>
             <button
-              onClick={() => scrollTo("services")}
-              className="hover:text-[#F28621] transition-colors cursor-pointer"
-            >
-              Capabilities
-            </button>
-            <button
-              onClick={() => scrollTo("contact")}
-              className="hover:text-[#F28621] transition-colors cursor-pointer"
+              type="button"
+              onClick={() => goTo("contact")}
+              className="hover:text-[#D96B18] transition-colors cursor-pointer"
             >
               Contact
             </button>
           </div>
 
-          {/* Right Action Button */}
           <div className="hidden md:flex items-center">
-            <button
-              onClick={onStartProject || (() => scrollTo("contact"))}
-              className="bg-[#F28621] hover:bg-[#FF9A3C] text-white font-bold px-6 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
+            <Link
+              href="/services#calculator"
+              className="bg-[#141416] hover:bg-[#D96B18] text-[#FAF8F4] font-semibold px-5 py-2 rounded-full text-xs uppercase tracking-wider transition-colors cursor-pointer"
             >
-              Start a Project
-            </button>
+              Get a Quote
+            </Link>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-white hover:text-[#F28621] transition-colors"
+            className="md:hidden p-2 text-[#141416] hover:text-[#D96B18] transition-colors"
             aria-label="Toggle navigation"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
-        {/* Mobile Menu Dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-4 bg-[#0A1929] border border-white/10 rounded-xl p-5 shadow-2xl space-y-3">
+          <div className="md:hidden mt-4 bg-[#FAF8F4] border border-[#141416]/15 rounded-xl p-5 shadow-2xl space-y-3 text-[#141416]">
             <button
-              onClick={() => scrollTo("about")}
-              className="block w-full text-left px-3 py-2 text-sm font-medium text-white/90 hover:text-[#F28621]"
+              type="button"
+              onClick={() => goTo("statement")}
+              className="block w-full text-left px-3 py-2 text-sm font-medium hover:text-[#D96B18]"
             >
-              About
+              Practice
             </button>
             <button
-              onClick={() => scrollTo("solutions")}
-              className="block w-full text-left px-3 py-2 text-sm font-medium text-white/90 hover:text-[#F28621]"
+              type="button"
+              onClick={() => goTo("work")}
+              className="block w-full text-left px-3 py-2 text-sm font-medium hover:text-[#D96B18]"
             >
-              Solutions
+              Work
             </button>
-            <button
-              onClick={() => scrollTo("philosophy")}
-              className="block w-full text-left px-3 py-2 text-sm font-medium text-white/90 hover:text-[#F28621]"
+            <Link
+              href="/services"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block w-full text-left px-3 py-2 text-sm font-medium hover:text-[#D96B18]"
             >
-              Philosophy
-            </button>
+              Services &amp; Rates
+            </Link>
             <button
-              onClick={() => scrollTo("services")}
-              className="block w-full text-left px-3 py-2 text-sm font-medium text-white/90 hover:text-[#F28621]"
-            >
-              Capabilities
-            </button>
-            <button
-              onClick={() => scrollTo("contact")}
-              className="block w-full text-left px-3 py-2 text-sm font-medium text-white/90 hover:text-[#F28621]"
+              type="button"
+              onClick={() => goTo("contact")}
+              className="block w-full text-left px-3 py-2 text-sm font-medium hover:text-[#D96B18]"
             >
               Contact
             </button>
             <div className="pt-2">
-              <button
-                onClick={onStartProject || (() => scrollTo("contact"))}
-                className="w-full bg-[#F28621] text-white font-bold py-3 rounded-full text-xs uppercase tracking-wider text-center"
+              <Link
+                href="/services#calculator"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block w-full bg-[#141416] text-[#FAF8F4] font-semibold py-2.5 rounded-full text-xs uppercase tracking-wider text-center"
               >
-                Start a Project
-              </button>
+                Get a Quote
+              </Link>
             </div>
           </div>
         )}
