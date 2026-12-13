@@ -1,14 +1,19 @@
+export interface MediaSlide {
+  type: "video" | "image";
+  src: string;
+  poster?: string;
+  label: string;
+}
+
 export interface Project {
   id: string;
   number: string;
   name: string;
   line: string;
   category: string;
-  liveUrl?: string;
+  liveUrl: string;
   mediaUrl?: string;
-  videoUrl?: string;
-  posterUrl?: string;
-  imageUrl?: string;
+  slides: MediaSlide[];
 }
 
 export const PERSONAL_INFO = {
@@ -16,7 +21,7 @@ export const PERSONAL_INFO = {
   title: "Full-Stack Developer & Systems Builder",
   headline: "From nothing, a system. Built to endure.",
   tagline:
-    "AI WhatsApp assistants, privacy-first health apps, offline POS engines, and M-Pesa checkouts.",
+    "WhatsApp AI Business Assistant, privacy-first health apps, offline POS engines, and M-Pesa checkouts.",
   location: "Nairobi, Kenya · Remote Worldwide",
   phone: "0769047490",
   phoneFormatted: "+254 769 047 490",
@@ -24,7 +29,7 @@ export const PERSONAL_INFO = {
   github: "github.com/zawadi-web",
   githubUrl: "https://github.com/zawadi-web",
   whatsappUrl:
-    "https://wa.me/254769047490?text=Hi%20Gift,%20I'd%20like%20to%20discuss%20a%20software%20project.",
+    "https://wa.me/254769047490?text=Hi%20Gift,%20I'd%20like%20to%20enquire%20about%20your%20software%20development%20services.",
 };
 
 export const SOLUTIONS: Project[] = [
@@ -36,48 +41,114 @@ export const SOLUTIONS: Project[] = [
     category: "AI & Health",
     liveUrl: "https://bloom-alpha-two.vercel.app/",
     mediaUrl: "https://bloom-alpha-two.vercel.app/promo",
-    videoUrl: "https://bloom-alpha-two.vercel.app/promo/bloom-showcase.mp4",
-    posterUrl:
-      "https://bloom-alpha-two.vercel.app/promo/bloom-whatsapp-poster.jpg",
+    slides: [
+      {
+        type: "video",
+        src: "/media/bloom/bloom-showcase.mp4",
+        poster: "/media/bloom/bloom-showcase.jpg",
+        label: "Product Showcase",
+      },
+      {
+        type: "image",
+        src: "/media/bloom/bloom-showcase.jpg",
+        label: "Launch Poster",
+      },
+      {
+        type: "video",
+        src: "/media/bloom/bloom-companion-promo.mp4",
+        poster: "/media/bloom/bloom-companion-poster.jpg",
+        label: "Companion AI",
+      },
+      {
+        type: "image",
+        src: "/media/bloom/bloom-companion-poster.jpg",
+        label: "Companion Poster",
+      },
+    ],
   },
   {
-    id: "rada-ai",
+    id: "whatsapp-ai-assistant",
     number: "02",
-    name: "RADA AI",
+    name: "WhatsApp AI Business Assistant",
     line: "24/7 bilingual WhatsApp business assistant.",
     category: "WhatsApp AI",
     liveUrl: "https://whatsapp-ai-business-assistant-zeta.vercel.app/",
     mediaUrl: "https://whatsapp-ai-business-assistant-zeta.vercel.app/media",
-    videoUrl:
-      "https://whatsapp-ai-business-assistant-zeta.vercel.app/marketing/rada-ai-landscape-15s.mp4",
-    posterUrl:
-      "https://whatsapp-ai-business-assistant-zeta.vercel.app/marketing/feed-square-1-before-after.png",
-  },
-  {
-    id: "genesis-pos",
-    number: "03",
-    name: "Genesis POS",
-    line: "Sub-15ms offline-first retail checkout.",
-    category: "Retail PWA",
-    imageUrl: "/images/genesis-pos.jpg",
+    slides: [
+      {
+        type: "video",
+        src: "/media/rada-ai/brag.mp4",
+        poster: "/media/rada-ai/brag.jpg",
+        label: "Launch Reel",
+      },
+      {
+        type: "image",
+        src: "/media/rada-ai/brag.jpg",
+        label: "Operations Poster",
+      },
+    ],
   },
   {
     id: "rada-social",
-    number: "04",
+    number: "03",
     name: "Rada Social",
     line: "Intention-first verified social matching.",
     category: "Web App",
-    videoUrl: "/media/rada-social.mp4",
-    posterUrl: "/media/rada-social.jpg",
+    liveUrl: "https://rada-app-z5tx.vercel.app/",
+    slides: [
+      {
+        type: "image",
+        src: "/media/rada-poster.jpg",
+        label: "Rada Mobile Poster",
+      },
+      {
+        type: "video",
+        src: "/media/rada-social.mp4",
+        poster: "/media/rada-social.jpg",
+        label: "Product Walkthrough",
+      },
+      {
+        type: "image",
+        src: "/media/rada-social.jpg",
+        label: "Key Visual",
+      },
+    ],
   },
   {
     id: "express-ride",
-    number: "05",
+    number: "04",
     name: "Express Ride",
     line: "Mombasa safari fleet & WhatsApp dispatch.",
     category: "Fleet Booking",
-    videoUrl: "/media/express-ride.mp4",
-    posterUrl: "/media/express-ride.jpg",
+    liveUrl: "https://www.express-ride-and-safari.co.ke/",
+    slides: [
+      {
+        type: "video",
+        src: "/media/express-ride.mp4",
+        poster: "/media/express-ride.jpg",
+        label: "Safari Fleet Film",
+      },
+      {
+        type: "image",
+        src: "/media/express-ride.jpg",
+        label: "Fleet Poster",
+      },
+    ],
+  },
+  {
+    id: "genesis-pos",
+    number: "05",
+    name: "Genesis POS",
+    line: "Sub-15ms offline-first retail checkout.",
+    category: "Retail PWA",
+    liveUrl: "https://genesis-minimart-pos.vercel.app/",
+    slides: [
+      {
+        type: "image",
+        src: "/images/genesis-pos.jpg",
+        label: "Countertop Terminal",
+      },
+    ],
   },
   {
     id: "eska",
@@ -85,6 +156,13 @@ export const SOLUTIONS: Project[] = [
     name: "ESKA Metal",
     line: "Structural steel commercial web platform.",
     category: "Static Web",
-    imageUrl: "/images/eska-steel.jpg",
+    liveUrl: "https://eskametalworks.co.ke/",
+    slides: [
+      {
+        type: "image",
+        src: "/images/eska-steel.jpg",
+        label: "Fabrication Workshop",
+      },
+    ],
   },
 ];

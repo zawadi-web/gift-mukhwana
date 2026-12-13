@@ -81,8 +81,21 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({
 
     mediaQuery.addEventListener("change", handleMotionChange);
 
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (mediaQuery.matches || !lenisRef.current) return;
+      if (event.key === "Home") {
+        event.preventDefault();
+        lenisRef.current.scrollTo(0);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        lenisRef.current.scrollTo(document.body.scrollHeight);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
     return () => {
       mediaQuery.removeEventListener("change", handleMotionChange);
+      window.removeEventListener("keydown", handleKeyDown);
       cleanup?.();
     };
   }, []);
