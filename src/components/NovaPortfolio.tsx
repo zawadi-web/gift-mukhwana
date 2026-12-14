@@ -352,9 +352,57 @@ export const NovaPortfolio: React.FC = () => {
           </div>
 
           {/* Right Stage: Brag-Output Video & Poster Carousel */}
-          <div className="project-stage bg-[#141416] text-[#faf8f4]">
-            <div className="project-preview active bg-[#141416] text-[#faf8f4]">
-              <div className="relative w-full h-full flex items-center justify-center bg-[#0e0e11]">
+          <div className="project-stage text-[#faf8f4]">
+            <div className="project-preview active text-[#faf8f4]">
+              {/* Top Bar: Slide Label & Carousel Controls */}
+              <div className="shrink-0 px-4 py-3 border-b border-white/10 bg-[#141416] flex items-center justify-between gap-3">
+                <span className="text-[10px] uppercase tracking-widest text-white/85 truncate">
+                  {currentProject.name} · {activeSlide.label}
+                </span>
+
+                {slides.length > 1 && (
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      aria-label="Previous slide"
+                      onClick={() =>
+                        setSlideIndex(
+                          (i) => (i - 1 + slides.length) % slides.length
+                        )
+                      }
+                      className="px-2 py-0.5 text-xs text-white/80 hover:text-[#f28621] cursor-pointer"
+                    >
+                      ←
+                    </button>
+                    {slides.map((s, si) => (
+                      <button
+                        key={s.src}
+                        type="button"
+                        aria-label={`Slide ${si + 1}`}
+                        onClick={() => setSlideIndex(si)}
+                        className={`w-2 h-2 rounded-full transition-colors cursor-pointer ${
+                          si === slideIndex % slides.length
+                            ? "bg-[#f28621]"
+                            : "bg-white/35"
+                        }`}
+                      />
+                    ))}
+                    <button
+                      type="button"
+                      aria-label="Next slide"
+                      onClick={() =>
+                        setSlideIndex((i) => (i + 1) % slides.length)
+                      }
+                      className="px-2 py-0.5 text-xs text-white/80 hover:text-[#f28621] cursor-pointer"
+                    >
+                      →
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Media Viewport: Fits 100% of vertical 9:16 & landscape assets without clipping */}
+              <div className="flex-1 min-h-0 w-full flex items-center justify-center p-3 bg-[#0e0e11] overflow-hidden">
                 {activeSlide.type === "video" ? (
                   <video
                     key={activeSlide.src}
@@ -366,7 +414,7 @@ export const NovaPortfolio: React.FC = () => {
                     playsInline
                     preload="metadata"
                     controls
-                    className="w-full h-full object-contain"
+                    className="max-h-full max-w-full w-auto h-auto object-contain"
                   />
                 ) : (
                   <img
@@ -375,91 +423,35 @@ export const NovaPortfolio: React.FC = () => {
                     alt={`${currentProject.name} — ${activeSlide.label}`}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-contain"
+                    className="max-h-full max-w-full w-auto h-auto object-contain"
                   />
                 )}
+              </div>
 
-                {/* Top Slide Label & Carousel Controls */}
-                <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-3">
-                  <span className="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md text-[10px] uppercase tracking-widest text-white/90">
-                    {currentProject.name} · {activeSlide.label}
-                  </span>
-
-                  {slides.length > 1 && (
-                    <div className="flex items-center gap-1.5 bg-black/65 backdrop-blur-md px-2 py-1 rounded-full">
-                      <button
-                        type="button"
-                        aria-label="Previous slide"
-                        onClick={() =>
-                          setSlideIndex(
-                            (i) => (i - 1 + slides.length) % slides.length
-                          )
-                        }
-                        className="px-2 py-0.5 text-xs text-white/80 hover:text-[#f28621] cursor-pointer"
-                      >
-                        ←
-                      </button>
-                      {slides.map((s, si) => (
-                        <button
-                          key={s.src}
-                          type="button"
-                          aria-label={`Slide ${si + 1}`}
-                          onClick={() => setSlideIndex(si)}
-                          className={`w-2 h-2 rounded-full transition-colors cursor-pointer ${
-                            si === slideIndex % slides.length
-                              ? "bg-[#f28621]"
-                              : "bg-white/35"
-                          }`}
-                        />
-                      ))}
-                      <button
-                        type="button"
-                        aria-label="Next slide"
-                        onClick={() =>
-                          setSlideIndex((i) => (i + 1) % slides.length)
-                        }
-                        className="px-2 py-0.5 text-xs text-white/80 hover:text-[#f28621] cursor-pointer"
-                      >
-                        →
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                {/* Bottom Caption & Launch Button */}
-                <div className="preview-meta bg-gradient-to-t from-black/90 via-black/55 to-transparent pt-10 pb-4 px-4 sm:px-5 !bottom-0 !left-0 !right-0 flex-wrap">
-                  <span className="text-white/90 text-xs sm:text-sm">
-                    {currentProject.line}
-                  </span>
-                  <div className="flex items-center gap-2 shrink-0 flex-wrap">
+              {/* Dedicated Footer Bar (never overlaps video controls): Description + Launch */}
+              <div className="shrink-0 px-4 sm:px-5 py-3.5 border-t border-white/10 bg-[#141416] flex items-center justify-between gap-3 flex-wrap">
+                <span className="text-white/85 text-xs sm:text-sm">
+                  {currentProject.line}
+                </span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href={currentProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="preview-link !bg-[#f28621] !text-[#141416] font-semibold hover:!bg-[#ff9a45]"
+                  >
+                    Launch ↗
+                  </a>
+                  {currentProject.mediaUrl && (
                     <a
-                      href={currentProject.liveUrl}
+                      href={currentProject.mediaUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="preview-link !bg-[#f28621] !text-[#141416] font-semibold hover:!bg-[#ff9a45]"
+                      className="preview-link"
                     >
-                      Launch ↗
+                      Media ↗
                     </a>
-                    {activeProject < 4 && (
-                      <a
-                        href={activeSlide.src}
-                        download
-                        className="preview-link"
-                      >
-                        Download ↓
-                      </a>
-                    )}
-                    {currentProject.mediaUrl && (
-                      <a
-                        href={currentProject.mediaUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="preview-link"
-                      >
-                        Media ↗
-                      </a>
-                    )}
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
