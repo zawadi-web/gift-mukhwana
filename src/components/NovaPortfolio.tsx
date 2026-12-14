@@ -431,7 +431,7 @@ export const NovaPortfolio: React.FC = () => {
                   <span className="text-white/90 text-xs sm:text-sm">
                     {currentProject.line}
                   </span>
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0 flex-wrap">
                     <a
                       href={currentProject.liveUrl}
                       target="_blank"
@@ -440,6 +440,15 @@ export const NovaPortfolio: React.FC = () => {
                     >
                       Launch ↗
                     </a>
+                    {activeProject < 4 && (
+                      <a
+                        href={activeSlide.src}
+                        download
+                        className="preview-link"
+                      >
+                        Download ↓
+                      </a>
+                    )}
                     {currentProject.mediaUrl && (
                       <a
                         href={currentProject.mediaUrl}
