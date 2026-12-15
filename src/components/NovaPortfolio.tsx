@@ -161,9 +161,7 @@ export const NovaPortfolio: React.FC = () => {
         </a>
 
         <nav className="nav-links" aria-label="Primary">
-          <a href="#work" onClick={(e) => handleNavClick(e, "work")}>
-            Work
-          </a>
+          <Link href="/work">Work</Link>
           <a href="#about" onClick={(e) => handleNavClick(e, "about")}>
             About
           </a>
@@ -191,9 +189,9 @@ export const NovaPortfolio: React.FC = () => {
         aria-hidden={!menuOpen}
       >
         <nav aria-label="Mobile">
-          <a href="#work" onClick={(e) => handleNavClick(e, "work")}>
+          <Link href="/work" onClick={() => setMenuOpen(false)}>
             Work
-          </a>
+          </Link>
           <a href="#about" onClick={(e) => handleNavClick(e, "about")}>
             About
           </a>
@@ -325,7 +323,15 @@ export const NovaPortfolio: React.FC = () => {
       <section id="projects" className="projects">
         <div className="projects-header">
           <p className="section-label">Selected Work</p>
-          <p>2024—2026</p>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/work"
+              className="text-xs font-mono uppercase tracking-widest text-[#d96b18] hover:underline"
+            >
+              All Work ↗
+            </Link>
+            <p>2024—2026</p>
+          </div>
         </div>
 
         <div className="project-browser">

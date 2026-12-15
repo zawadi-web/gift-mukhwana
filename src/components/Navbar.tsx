@@ -65,13 +65,14 @@ export const Navbar: React.FC = () => {
             >
               Practice
             </button>
-            <button
-              type="button"
-              onClick={() => goTo("work")}
-              className="hover:text-[#D96B18] transition-colors cursor-pointer"
+            <Link
+              href="/work"
+              className={`hover:text-[#D96B18] transition-colors ${
+                pathname === "/work" ? "text-[#D96B18] font-bold" : ""
+              }`}
             >
               Work
-            </button>
+            </Link>
             <Link
               href="/services"
               className={`hover:text-[#D96B18] transition-colors ${
@@ -117,13 +118,13 @@ export const Navbar: React.FC = () => {
             >
               Practice
             </button>
-            <button
-              type="button"
-              onClick={() => goTo("work")}
+            <Link
+              href="/work"
+              onClick={() => setMobileMenuOpen(false)}
               className="block w-full text-left px-3 py-2 text-sm font-medium hover:text-[#D96B18]"
             >
               Work
-            </button>
+            </Link>
             <Link
               href="/services"
               onClick={() => setMobileMenuOpen(false)}

@@ -1,18 +1,22 @@
 import type { NextConfig } from "next";
 
-const ContentSecurityPolicy = `
-  default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline';
-  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-  font-src 'self' https://fonts.gstatic.com;
-  img-src 'self' data: blob: https:;
-  connect-src 'self' https://wa.me https://api.whatsapp.com;
-  frame-src 'none';
-  object-src 'none';
-  base-uri 'self';
-  form-action 'self';
-  upgrade-insecure-requests;
-`.replace(/\n/g, " ");
+const isProd = process.env.NODE_ENV === "production";
+
+const ContentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'" + (isProd ? "" : " 'unsafe-eval'"),
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https:",
+  "connect-src 'self' https://wa.me https://api.whatsapp.com https://api.web3forms.com",
+  "frame-src 'none'",
+  "frame-ancestors 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  ...(isProd ? ["upgrade-insecure-requests"] : []),
+].join("; ");
 
 const securityHeaders = [
   {
@@ -37,22 +41,17 @@ const securityHeaders = [
   },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+    value: "camera=(), microphone=(), geolocation=()",
   },
   {
-    key: "X-XSS-Protection",
-    value: "1; mode=block",
+    key: "Content-Security-Policy",
+    value: ContentSecurityPolicy,
   },
-  // Uncomment below once hosted on HTTPS domain:
-  // {
-  //   key: "Content-Security-Policy",
-  //   value: ContentSecurityPolicy,
-  // },
 ];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  poweredByHeader: false, // Remove X-Powered-By: Next.js header (fingerprinting)
+  poweredByHeader: false,
   async headers() {
     return [
       {

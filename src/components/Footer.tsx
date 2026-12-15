@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { GMLogo } from "./GMLogo";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 import { ArrowUp } from "lucide-react";
@@ -31,9 +32,9 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="#work" className="hover:text-white transition-colors">
+                <Link href="/work" className="hover:text-white transition-colors">
                   Work
-                </a>
+                </Link>
               </li>
               <li>
                 <a href="#stack" className="hover:text-white transition-colors">
