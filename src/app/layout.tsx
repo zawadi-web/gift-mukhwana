@@ -3,6 +3,7 @@ import { DM_Sans, Manrope, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { PortfolioAssistant } from "@/components/PortfolioAssistant";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -74,7 +75,10 @@ export default function RootLayout({
         <JsonLd />
       </head>
       <body className="min-h-full">
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <SmoothScrollProvider>
+          {children}
+          <PortfolioAssistant />
+        </SmoothScrollProvider>
       </body>
     </html>
   );
