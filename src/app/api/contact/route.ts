@@ -81,9 +81,15 @@ export async function POST(request: Request) {
     }
 
     const accessKey =
-      process.env.WEB3FORMS_ACCESS_KEY ||
-      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
-      "0f0a774f-ee44-48ec-b657-8a154a1a99af";
+      process.env.WEB3FORMS_ACCESS_KEY?.trim() ||
+      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+
+    if (!accessKey) {
+      return NextResponse.json(
+        { success: false, error: "Contact service is not configured." },
+        { status: 500 }
+      );
+    }
 
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
