@@ -2,18 +2,49 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Layers,
+  Sparkles,
+} from "lucide-react";
 import { SOLUTIONS, type Project } from "@/data/portfolioData";
 
 gsap.registerPlugin(ScrollTrigger);
 
 function ProjectCardStage({ project, index }: { project: Project; index: number }) {
   const [slideIndex, setSlideIndex] = useState(0);
+  const [showSpecs, setShowSpecs] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const slides = project.slides;
   const activeSlide = slides[slideIndex % slides.length] ?? slides[0];
   const isEven = index % 2 === 0;
+
+  useEffect(() => {
+    const node = stageRef.current;
+    const video = videoRef.current;
+    if (!node || !video || activeSlide.type !== "video") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [activeSlide.src, activeSlide.type]);
 
   return (
     <article
@@ -104,10 +135,52 @@ function ProjectCardStage({ project, index }: { project: Project; index: number 
             Build Similar
           </Link>
         </div>
+
+        {(project.architecture || (project.stack && project.stack.length > 0)) && (
+          <div className="pt-1 border-t border-[#141416]/10">
+            <button
+              type="button"
+              onClick={() => setShowSpecs((s) => !s)}
+              aria-expanded={showSpecs}
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#141416]/70 hover:text-[#D96B18] py-2 transition-colors cursor-pointer"
+            >
+              <Layers className="w-3.5 h-3.5 text-[#D96B18]" />
+              <span>Architecture &amp; Stack</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${
+                  showSpecs ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {showSpecs && (
+              <div className="mt-2 p-4 rounded-xl bg-white/80 border border-[#141416]/10 space-y-3">
+                {project.architecture && (
+                  <p className="text-xs sm:text-sm text-[#141416]/80 leading-relaxed">
+                    {project.architecture}
+                  </p>
+                )}
+                {project.stack && project.stack.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 rounded-full bg-[#141416]/6 text-[#141416]/80 text-[11px] font-mono"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Media Stage Column */}
       <div
+        ref={stageRef}
         className={`lg:col-span-7 ${isEven ? "lg:order-2" : "lg:order-1"}`}
       >
         <div className="rounded-2xl overflow-hidden border border-[#141416]/12 bg-[#141416] text-[#FAF8F4] shadow-xl">
@@ -160,10 +233,10 @@ function ProjectCardStage({ project, index }: { project: Project; index: number 
           <div className="h-[340px] sm:h-[420px] w-full flex items-center justify-center p-3 bg-[#0E0E11] overflow-hidden">
             {activeSlide.type === "video" ? (
               <video
+                ref={videoRef}
                 key={activeSlide.src}
                 src={activeSlide.src}
                 poster={activeSlide.poster}
-                autoPlay
                 loop
                 muted
                 playsInline
@@ -172,14 +245,16 @@ function ProjectCardStage({ project, index }: { project: Project; index: number 
                 className="max-h-full max-w-full w-auto h-auto object-contain rounded-lg"
               />
             ) : (
-              <img
-                key={activeSlide.src}
-                src={activeSlide.src}
-                alt={`${project.name} — ${activeSlide.label}`}
-                loading="lazy"
-                decoding="async"
-                className="max-h-full max-w-full w-auto h-auto object-contain rounded-lg"
-              />
+              <div className="relative w-full h-full">
+                <Image
+                  key={activeSlide.src}
+                  src={activeSlide.src}
+                  alt={`${project.name} — ${activeSlide.label}`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  className="object-contain rounded-lg"
+                />
+              </div>
             )}
           </div>
         </div>

@@ -13,6 +13,8 @@ export interface Project {
   category: string;
   liveUrl: string;
   mediaUrl?: string;
+  stack?: string[];
+  architecture?: string;
   slides: MediaSlide[];
 }
 
@@ -41,6 +43,9 @@ export const SOLUTIONS: Project[] = [
     category: "AI & Health",
     liveUrl: "https://bloom-alpha-two.vercel.app/",
     mediaUrl: "https://bloom-alpha-two.vercel.app/promo",
+    stack: ["Next.js", "TypeScript", "Companion AI", "Local-First Privacy"],
+    architecture:
+      "Privacy-first cycle & fertility tracking engine paired with an embedded companion AI assistant.",
     slides: [
       {
         type: "video",
@@ -74,6 +79,9 @@ export const SOLUTIONS: Project[] = [
     category: "WhatsApp AI",
     liveUrl: "https://whatsapp-ai-business-assistant-zeta.vercel.app/",
     mediaUrl: "https://whatsapp-ai-business-assistant-zeta.vercel.app/media",
+    stack: ["WhatsApp Cloud API", "Bilingual AI (EN/SW)", "Next.js", "Live Inventory"],
+    architecture:
+      "24/7 bilingual English & Kiswahili WhatsApp assistant grounded in live catalog and order state.",
     slides: [
       {
         type: "video",
@@ -95,6 +103,9 @@ export const SOLUTIONS: Project[] = [
     line: "Intention-first verified social matching.",
     category: "Web App",
     liveUrl: "https://rada-app-z5tx.vercel.app/",
+    stack: ["Next.js", "TypeScript", "Verified Profiles", "Real-Time Matching"],
+    architecture:
+      "Intention-driven social matching platform engineered around verified profiles and clear relationship goals.",
     slides: [
       {
         type: "image",
@@ -121,6 +132,9 @@ export const SOLUTIONS: Project[] = [
     line: "Mombasa safari fleet & WhatsApp dispatch.",
     category: "Fleet Booking",
     liveUrl: "https://www.express-ride-and-safari.co.ke/",
+    stack: ["Next.js", "WhatsApp Dispatch", "M-Pesa / Booking Flow", "SEO"],
+    architecture:
+      "Mombasa fleet & safari booking platform with instant WhatsApp dispatch and streamlined reservation flows.",
     slides: [
       {
         type: "video",
@@ -142,6 +156,9 @@ export const SOLUTIONS: Project[] = [
     line: "Sub-15ms offline-first retail checkout.",
     category: "Retail PWA",
     liveUrl: "https://genesis-minimart-pos.vercel.app/",
+    stack: ["Offline-First PWA", "IndexedDB", "TypeScript", "Receipt Printing"],
+    architecture:
+      "Sub-15ms retail checkout engine built to keep ringing sales offline and sync seamlessly when reconnected.",
     slides: [
       {
         type: "image",
@@ -157,6 +174,9 @@ export const SOLUTIONS: Project[] = [
     line: "Structural steel commercial web platform.",
     category: "Static Web",
     liveUrl: "https://eskametalworks.co.ke/",
+    stack: ["Next.js", "Tailwind CSS", "Static Edge Delivery", "SEO"],
+    architecture:
+      "High-contrast industrial storefront engineered for fast edge delivery, project quoting, and local search.",
     slides: [
       {
         type: "image",

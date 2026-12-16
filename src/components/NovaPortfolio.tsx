@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PERSONAL_INFO, SOLUTIONS } from "@/data/portfolioData";
@@ -423,14 +424,16 @@ export const NovaPortfolio: React.FC = () => {
                     className="max-h-full max-w-full w-auto h-auto object-contain"
                   />
                 ) : (
-                  <img
-                    key={activeSlide.src}
-                    src={activeSlide.src}
-                    alt={`${currentProject.name} — ${activeSlide.label}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="max-h-full max-w-full w-auto h-auto object-contain"
-                  />
+                  <div className="relative w-full h-full">
+                    <Image
+                      key={activeSlide.src}
+                      src={activeSlide.src}
+                      alt={`${currentProject.name} — ${activeSlide.label}`}
+                      fill
+                      sizes="(max-width: 900px) 100vw, 55vw"
+                      className="object-contain"
+                    />
+                  </div>
                 )}
               </div>
 
