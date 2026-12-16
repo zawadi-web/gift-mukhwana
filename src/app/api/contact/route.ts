@@ -91,19 +91,17 @@ export async function POST(request: Request) {
       );
     }
 
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        access_key: accessKey,
-        name,
-        email,
-        subject: `New Project Inquiry from ${name} (${serviceNeeded || "General"})`,
-        from_name: `${name} via Gift Mukhwana Website`,
-        message: `
+    return NextResponse.json({
+      success: true,
+      relay: {
+        url: "https://api.web3forms.com/submit",
+        payload: {
+          access_key: accessKey,
+          name,
+          email,
+          subject: `New Project Inquiry from ${name} (${serviceNeeded || "General"})`,
+          from_name: `${name} via Gift Mukhwana Website`,
+          message: `
 NEW PROJECT INQUIRY DETAILS:
 ------------------------------------------
 Client Name: ${name}
@@ -117,21 +115,8 @@ ${message}
 ------------------------------------------
 Sent from Gift Mukhwana Portfolio Website
         `,
-      }),
-    });
-
-    const data = await res.json();
-
-    if (!res.ok || !data?.success) {
-      return NextResponse.json(
-        { success: false, error: "Unable to dispatch inquiry right now." },
-        { status: 502 }
-      );
-    }
-
-    return NextResponse.json({
-      success: true,
-      dispatched: true,
+        },
+      },
     });
   } catch (error) {
     console.error("API contact error:", error);

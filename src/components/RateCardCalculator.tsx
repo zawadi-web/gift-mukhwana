@@ -8,6 +8,7 @@ import {
   CURRENCY_OPTIONS,
 } from "@/data/servicesData";
 import { Check, CheckCircle2, AlertCircle, ArrowDownRight, MessageSquare } from "lucide-react";
+import { submitContact } from "@/lib/submitContact";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 
 export const RateCardCalculator: React.FC = () => {
@@ -82,30 +83,23 @@ export const RateCardCalculator: React.FC = () => {
     setSubmitError(null);
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: email.split("@")[0],
-          email,
-          organization: "Rate Card Proposal Request",
-          serviceNeeded: selectedType.label,
-          estimatedBudget: `${minEstimate.toLocaleString()} - ${maxEstimate.toLocaleString()} KES`,
-          message: `Formal proposal request from Rate Card Calculator.\n\nProject Type: ${selectedType.label} (Base ${selectedType.basePriceKes.toLocaleString()} KES)\nSelected Features: ${
-            selectedFeatureLabels.length ? selectedFeatureLabels.join(", ") : "None"
-          }\nBase + Add-ons Total: ${totalKes.toLocaleString()} KES\nEstimated Range (±15%): ${minEstimate.toLocaleString()} - ${maxEstimate.toLocaleString()} KES`,
-        }),
+      const result = await submitContact({
+        name: email.split("@")[0],
+        email,
+        organization: "Rate Card Proposal Request",
+        serviceNeeded: selectedType.label,
+        estimatedBudget: `${minEstimate.toLocaleString()} - ${maxEstimate.toLocaleString()} KES`,
+        message: `Formal proposal request from Rate Card Calculator.\n\nProject Type: ${selectedType.label} (Base ${selectedType.basePriceKes.toLocaleString()} KES)\nSelected Features: ${
+          selectedFeatureLabels.length ? selectedFeatureLabels.join(", ") : "None"
+        }\nBase + Add-ons Total: ${totalKes.toLocaleString()} KES\nEstimated Range (±15%): ${minEstimate.toLocaleString()} - ${maxEstimate.toLocaleString()} KES`,
       });
-      const data = await res.json();
-      if (!res.ok || !data.success) {
+      if (!result.ok) {
         setSubmitError(
-          data.error || "Could not submit proposal request. Please try WhatsApp."
+          result.error || "Could not submit proposal request. Please try WhatsApp."
         );
         return;
       }
       setSubmitted(true);
-    } catch {
-      setSubmitError("Network error. Please try sending via WhatsApp.");
     } finally {
       setSubmitting(false);
     }

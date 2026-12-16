@@ -3,6 +3,7 @@
 import React, { useState, useCallback } from "react";
 import { Mail, Phone, MapPin, CheckCircle2, AlertCircle } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
+import { submitContact } from "@/lib/submitContact";
 
 interface FormData {
   name: string;
@@ -62,21 +63,14 @@ export const ContactSection: React.FC = () => {
     setSubmitError(null);
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) {
+      const result = await submitContact(formData);
+      if (!result.ok) {
         setSubmitError(
-          data.error || "Could not send message. Please email or WhatsApp me directly."
+          result.error || "Could not send message. Please email or WhatsApp me directly."
         );
         return;
       }
       setSubmitSuccess(true);
-    } catch {
-      setSubmitError("Network error. Please email or WhatsApp me directly.");
     } finally {
       setIsSubmitting(false);
     }

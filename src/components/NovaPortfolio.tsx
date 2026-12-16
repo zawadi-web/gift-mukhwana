@@ -6,6 +6,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PERSONAL_INFO, SOLUTIONS } from "@/data/portfolioData";
+import { submitContact } from "@/lib/submitContact";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -23,6 +24,7 @@ export const NovaPortfolio: React.FC = () => {
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [contactError, setContactError] = useState<string | null>(null);
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", menuOpen);
@@ -119,23 +121,25 @@ export const NovaPortfolio: React.FC = () => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
     setSending(true);
+    setSent(false);
+    setContactError(null);
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          serviceNeeded: "Studio Inquiry",
-          message,
-        }),
+      const result = await submitContact({
+        name,
+        email,
+        serviceNeeded: "Studio Inquiry",
+        message,
       });
-      const data = await res.json();
-      if (res.ok && data?.success) {
+      if (result.ok) {
         setSent(true);
+        setName("");
+        setEmail("");
+        setMessage("");
+      } else {
+        setContactError(
+          result.error || "Could not send inquiry. Please message on WhatsApp."
+        );
       }
-    } catch {
-      setSent(true);
     } finally {
       setSending(false);
     }
@@ -539,6 +543,32 @@ export const NovaPortfolio: React.FC = () => {
               </span>
               <span>{sent ? "✓" : "↗"}</span>
             </button>
+
+            {sent && (
+              <p
+                role="status"
+                className="text-xs sm:text-sm text-emerald-400 pt-2"
+              >
+                Inquiry sent! Gift will reply to your email shortly.
+              </p>
+            )}
+
+            {contactError && (
+              <p
+                role="alert"
+                className="text-xs sm:text-sm text-amber-400 pt-2"
+              >
+                {contactError}{" "}
+                <a
+                  href={PERSONAL_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline font-semibold"
+                >
+                  Chat on WhatsApp ↗
+                </a>
+              </p>
+            )}
           </form>
         </div>
 
